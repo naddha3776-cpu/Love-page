@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>บอกรักเธอ 💗</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #ffd9ec;
+        font-family: "Cute Font", sans-serif;
+        overflow-x: hidden;
+        text-align: center;
+    }
+
+    /* ✅ รูปเต็มหน้าจอ */
+    .full-img {
+        width: 100vw;
+        height: 100;
+        display: block;
+        margin: 100 auto;
+    }
+
+    /* ✅ หัวใจลอย */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 4s linear infinite;
+        opacity: 0.7;
+        color: #ff6ea8;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity: 1; }
+        100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    /* ✅ ปุ่ม */
+    button {
+        background: #ff7bb3;
+        color: white;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 25px;
+        font-size: 18px;
+        margin: 20px 0;
+        cursor: pointer;
+        box-shadow: 0 3px 8px #ff9fca;
+    }
+
+    /* ✅ Popup */
+    #popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #fff6fb;
+        padding: 25px;
+        border-radius: 20px;
+        font-size: 20px;
+        width: 70%;
+        display: none;
+        box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+
+<body>
+
+<h2>เค้ามีไรจะบอก 💖</h2>
+
+<!-- ✅ รูปเต็มหน้าจอ -->
+<img src="https://i.ibb.co/FbVGkC0P/IMG-20250204-WA0004.jpg" class="full-img" />
+
+<button onclick="showLove()">กดตรงนี้ 💗</button>
+
+<!-- ✅ Popup -->
+<div id="popup">
+    เค้ารักเธอมากๆเลยนะ 💗  
+    อยู่ด้วยกันไปนานๆน้าาา เค้ารักรินนน 💞
+</div>
+
+<script>
+function showLove() {
+    document.getElementById("popup").style.display = "block";
+    setTimeout(() => {
+        document.getElementById("popup").style.display = "none";
+    }, 3000);
+}
+
+/* ✅ สร้างหัวใจลอยเรื่อยๆ */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
